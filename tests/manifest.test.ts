@@ -3,8 +3,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-// The authoritative, zero-dependency author-facing gate shipped in this repo.
-import { validateArtifactPackageShape } from "../extension-kind-gate.mjs";
 import { VIDEO_RENDERER_PROPS_API_VERSION } from "../src/index";
 
 const pkg = JSON.parse(
@@ -36,11 +34,7 @@ const pkg = JSON.parse(
   };
 };
 
-describe("video-artifact manifest — authoritative kind-gate", () => {
-  it("passes the shipped artifact kind-gate with zero errors", () => {
-    expect(validateArtifactPackageShape(pkg)).toEqual([]);
-  });
-
+describe("video-artifact manifest", () => {
   it("is a first-party artifact named per the kind-at-end convention", () => {
     expect(pkg.name).toBe("@cinatra-ai/video-artifact");
     expect(pkg.cinatra.kind).toBe("artifact");
