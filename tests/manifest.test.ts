@@ -81,8 +81,8 @@ describe("video-artifact ui renderer block — the renderer contract", () => {
     expect(ui.sdkAbiRange).toBe("^2.5.0");
   });
 
-  it("declares only the detail slot (a non-empty partial over detail/preview)", () => {
-    expect(Object.keys(ui.renderers)).toEqual(["detail", "listRow"]);
+  it("declares the detail, preview and list-row slots", () => {
+    expect(Object.keys(ui.renderers)).toEqual(["detail", "preview", "listRow"]);
   });
 
   it("declares EXACTLY the three forms the type accepts", () => {
@@ -96,6 +96,10 @@ describe("video-artifact ui renderer block — the renderer contract", () => {
     expect(ui.renderers.detail.representations).toEqual(
       pkg.cinatra.artifact.accepts.file.mimeTypes,
     );
+  });
+
+  it("names the same three forms as served inline, on the preview slot, drawn by the detail player", () => {
+    expect(ui.renderers.preview).toEqual(ui.renderers.detail);
   });
 
   it("points at a package-contained renderer entry that exists on disk", () => {
